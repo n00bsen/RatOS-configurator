@@ -605,6 +605,46 @@ describe('server', async () => {
 				expect(splitRes.filter((l) => l.includes('gear_ratio:')).length).toBe(5);
 			});
 		});
+		describe.each([
+			{ name: 'Original gantry, Octopus, 300 (Z 250)', file: 'voron-trident-300.json', z: 250, board: 'btt-octopus-11', awd: false },
+			{ name: 'Monolith 2WD, Octopus, 300 (Z 250)', file: 'voron-trident-monolith-300.json', z: 250, board: 'btt-octopus-11', awd: false },
+			{ name: 'Original gantry, Kraken, LDO Cube 300 (Z 300)', file: 'voron-trident-kraken-ldo-300.json', z: 300, board: 'btt-kraken', awd: false },
+			{ name: 'Monolith AWD, Kraken 48V, LDO Cube 300 (Z 300)', file: 'voron-trident-awd-kraken-300.json', z: 300, board: 'btt-kraken', awd: true },
+			{ name: 'Monolith AWD, Kraken 48V, no toolboard (extruder on Kraken)', file: 'voron-trident-awd-kraken-notoolboard-300.json', z: 300, board: 'btt-kraken', awd: true, noToolboard: true },
+		])('can generate voron-trident config: $name', async ({ file, z, board, awd, noToolboard }) => {
+			const { splitRes, annotatedLines, config } = await loadConfig(path.join(__dirname, 'fixtures', file));
+			const out = splitRes.join('\n');
+			test('produces valid config', async () => {
+				expectValidConfig(config, splitRes, annotatedLines);
+				expect(config.controlboard.id).toEqual(board);
+				expect(config.size.z).toEqual(z);
+				// Trident Z axes are leadscrew driven, no gear ratio
+				for (const axis of [PrinterAxis.z, PrinterAxis.z1, PrinterAxis.z2]) {
+					expect(config.rails.find((r) => r.axis === axis)?.gearRatio).toBeUndefined();
+				}
+				expect(config.rails.find((r) => r.axis === PrinterAxis.z3)).toBeUndefined();
+				expect(out).toContain('[z_tilt]');
+				expect(out).not.toContain('[quad_gantry_level]');
+				expect(out).not.toContain('stepper_z3');
+				// Extruder driver is on the EBB36 Gen2 toolboard, the control board carries only the XY and Z drivers
+				// The toolboard is optional: without it the extruder driver moves onto the control board
+				if (noToolboard) {
+					expect(config.toolheads[0].toolboard).toBeNull();
+					expect(config.rails.find((r) => r.axis === PrinterAxis.extruder)?.motorSlot).toEqual('MOTOR8');
+				} else {
+					expect(config.toolheads[0].toolboard?.id).toEqual('btt-ebb36-12');
+					expect(config.rails.find((r) => r.axis === PrinterAxis.extruder)?.motorSlot).toBeUndefined();
+				}
+				expect(out).toContain(`position_max: ${z}`);
+				// Z homing with the Cartographer, XY sensorless
+				expect(out).toContain('[include RatOS/z-probe/cartographer.cfg]');
+				expect(out).not.toContain('[probe]');
+				expect(out).toMatch(/sensorless/i);
+				// AWD has four XY motors
+				expect(out.includes('[stepper_x1]')).toBe(awd);
+				expect(out.includes('[stepper_y1]')).toBe(awd);
+			});
+		});
 	});
 	describe('printer defaults', async () => {
 		const printers = await getPrinters();

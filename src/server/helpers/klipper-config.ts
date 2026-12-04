@@ -919,6 +919,15 @@ export const constructKlipperConfigHelpers = async (
 							extrasGenerator.addReminder(reminder.join('\n'));
 						}
 						break;
+					case 'cartographer':
+						// The Cartographer plugin brings its own [cartographer] section, no [probe] pin needed.
+						if (!onlyPins) {
+							const reminder: string[] = [];
+							reminder.push('# REMEMBER TO SET THE CARTOGRAPHER SERIAL OR CANBUS UUID AND ITS X/Y OFFSETS IN YOUR PRINTER.CFG!');
+							reminder.push('# Then run CARTOGRAPHER_SCAN_CALIBRATE and CARTOGRAPHER_TOUCH_CALIBRATE.');
+							extrasGenerator.addReminder(reminder.join('\n'));
+						}
+						break;
 					default:
 						const pin = th.getPinPrefix() + (onlyPins ? th.getPinFromAlias('probe_pin') : 'probe_pin');
 						result.push('# Probe configuration');

@@ -1,0 +1,129 @@
+{
+	"printer": "voron-trident-monolith-awd",
+	"controlboard": "btt-kraken",
+	"toolheads": [
+		{
+			"thermistor": "ATC Semitec 104NT-4-R025H42G",
+			"toolboard": null,
+			"xEndstop": "sensorless",
+			"yEndstop": "sensorless",
+			"extruder": "sherpa-mini",
+			"hotend": "rapido-plus",
+			"partFan": "4pin",
+			"hotendFan": "2pin",
+			"probe": "cartographer",
+			"axis": "x",
+			"toolNumber": 0,
+			"xAccelerometer": "controlboard",
+			"yAccelerometer": "controlboard"
+		}
+	],
+	"size": "300 LDO Cube (Z 300)",
+	"controllerFan": "2pin",
+	"performanceMode": false,
+	"stealthchop": false,
+	"standstillStealth": false,
+	"rails": [
+		{
+			"axis": "x",
+			"axisDescription": "The A motor in the CoreXY system located on the right side of the printer",
+			"current": 0.8,
+			"performanceMode": {
+				"current": 1.5
+			},
+			"homingSpeed": 25,
+			"rotationDistance": 40,
+			"driver": "BTT-KRAKEN-2160-PLUS",
+			"stepper": "LDO-42STH48-2504AH-S45R",
+			"motorSlot": "MOTOR1",
+			"voltage": 48
+		},
+		{
+			"axis": "x1",
+			"axisDescription": "The A motor in the CoreXY system located on the right side of the printer",
+			"current": 0.8,
+			"performanceMode": {
+				"current": 1.5
+			},
+			"homingSpeed": 25,
+			"rotationDistance": 40,
+			"driver": "BTT-KRAKEN-2160-PLUS",
+			"stepper": "LDO-42STH48-2504AH-S45R",
+			"motorSlot": "MOTOR2",
+			"voltage": 48
+		},
+		{
+			"axis": "y",
+			"axisDescription": "The B motor in the CoreXY system located on the left side of the printer",
+			"current": 0.8,
+			"performanceMode": {
+				"current": 1.5
+			},
+			"homingSpeed": 25,
+			"rotationDistance": 40,
+			"driver": "BTT-KRAKEN-2160-PLUS",
+			"stepper": "LDO-42STH48-2504AH-S45R",
+			"motorSlot": "MOTOR3",
+			"voltage": 48
+		},
+		{
+			"axis": "y1",
+			"axisDescription": "The B motor in the CoreXY system located on the left side of the printer",
+			"current": 0.8,
+			"performanceMode": {
+				"current": 1.5
+			},
+			"homingSpeed": 25,
+			"rotationDistance": 40,
+			"driver": "BTT-KRAKEN-2160-PLUS",
+			"stepper": "LDO-42STH48-2504AH-S45R",
+			"motorSlot": "MOTOR4",
+			"voltage": 48
+		},
+		{
+			"axis": "z",
+			"axisDescription": "The Z motor located on the front left of the bottom of the printer",
+			"current": 0.6,
+			"performanceMode": {
+				"current": 0.6
+			},
+			"driver": "BTT-KRAKEN-2160",
+			"stepper": "LDO-42STH40-1684CL350E",
+			"rotationDistance": 4,
+			"motorSlot": "MOTOR5"
+		},
+		{
+			"axis": "z1",
+			"axisDescription": "The Z motor located on the rear center of the bottom of the printer",
+			"current": 0.6,
+			"performanceMode": {
+				"current": 0.6
+			},
+			"driver": "BTT-KRAKEN-2160",
+			"stepper": "LDO-42STH40-1684CL350E",
+			"rotationDistance": 4,
+			"motorSlot": "MOTOR6"
+		},
+		{
+			"axis": "z2",
+			"axisDescription": "The Z motor located on the front right of the bottom of the printer",
+			"current": 0.6,
+			"performanceMode": {
+				"current": 0.6
+			},
+			"driver": "BTT-KRAKEN-2160",
+			"stepper": "LDO-42STH40-1684CL350E",
+			"rotationDistance": 4,
+			"motorSlot": "MOTOR7"
+		},
+		{
+			"axis": "extruder",
+			"axisDescription": "The extruder motor used for your toolhead",
+			"current": 0.35,
+			"driver": "BTT-KRAKEN-2160",
+			"stepper": "LDO-36STH17-1004AHG",
+			"rotationDistance": 0,
+			"motorSlot": "MOTOR8"
+		}
+	]
+}
