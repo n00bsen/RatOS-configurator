@@ -31,7 +31,7 @@ export const MoonrakerStateBadge: React.FC<Props> = (props) => {
 			color = 'red';
 			break;
 		case 'connected':
-			color = 'brand';
+			color = 'green';
 			break;
 		case 'connecting':
 			color = 'yellow';

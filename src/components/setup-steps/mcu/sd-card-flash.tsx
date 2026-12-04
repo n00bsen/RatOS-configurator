@@ -108,14 +108,14 @@ export const SDCardFlashing: React.FC<SDCardFlashingProps> = (props) => {
 					<li>Physically take out the sd card and insert it into your control board.</li>
 					<li>
 						Click the reset button on the board, or turn it off and back on again. NOTE: if the Raspberry Pi running
-						RatOS is currently powered by your control board or the same power source, please shut it down safely first
+						VoronOS is currently powered by your control board or the same power source, please shut it down safely first
 						by using the button below. When the green light stops blinking and is turned off, you can cut the power.
 					</li>
 					<li>Click "Check board status" below.</li>
 				</ol>
 				<div className="flex gap-x-4">
 					<Button variant="indeterminate" onClick={onShutdown}>
-						Shutdown RatOS
+						Shutdown VoronOS
 					</Button>
 					<Button variant="primary" onClick={props.onSuccess}>
 						Check board status
@@ -124,7 +124,7 @@ export const SDCardFlashing: React.FC<SDCardFlashingProps> = (props) => {
 			</div>
 			{shutdownModalVisible ? (
 				<Modal
-					title="Shutdown RatOS?"
+					title="Shutdown VoronOS?"
 					body={`You raspberry pi will shutdown and this page will become unresponsive until it's powered back on.`}
 					content={
 						<Banner color="yellow" title="Premature power removal can cause SD card corruption" Icon={Sunset}>

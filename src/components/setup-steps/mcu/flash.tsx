@@ -107,7 +107,7 @@ export const MCUFlashing = (props: MCUStepScreenProps) => {
 					<Spinner className="relative -top-0.5 mr-2 inline" noMargin={true} /> {selectedBoard?.name} detected, checking
 					version...
 				</h3>
-				<p>Please wait while RatOS queries your board..</p>
+				<p>Please wait while VoronOS queries your board..</p>
 			</Fragment>
 		);
 	} else if (boardVersion.data || (boardDetected.data && !forceReflash)) {
@@ -125,7 +125,7 @@ export const MCUFlashing = (props: MCUStepScreenProps) => {
 		content = (
 			<Fragment>
 				<h3 className="text-xl font-medium text-zinc-900 dark:text-zinc-100">
-					<CheckCircleIcon className="relative -top-0.5 inline h-7 w-7 text-brand-700 dark:text-brand-500" />{' '}
+					<CheckCircleIcon className="relative -top-0.5 inline h-7 w-7 text-green-700 dark:text-green-500" />{' '}
 					{selectedBoard?.name} detected
 				</h3>
 				{dfuReminder}
@@ -207,7 +207,7 @@ export const MCUFlashing = (props: MCUStepScreenProps) => {
 						{!pathStrategyEnabled ? <Badge color="yellow">Unavailable</Badge> : <Badge color="lime">Recommended</Badge>}
 					</CardTitle>
 					<CardDescription>
-						If RatOS has already detected your board, it can be flashed automatically. This is the fastest and easiest
+						If VoronOS has already detected your board, it can be flashed automatically. This is the fastest and easiest
 						method.
 					</CardDescription>
 				</CardHeader>
@@ -237,7 +237,7 @@ export const MCUFlashing = (props: MCUStepScreenProps) => {
 						)}
 					</CardTitle>
 					<CardDescription>
-						If RatOS detects any boards that are already running klipper but not managed by RatOS, their device path
+						If VoronOS detects any boards that are already running klipper but not managed by VoronOS, their device path
 						will be listed here. These will flash automatically, but make sure you pick the right one. If you're unsure
 						what to pick, choose one of the other methods.
 					</CardDescription>
@@ -303,7 +303,7 @@ export const MCUFlashing = (props: MCUStepScreenProps) => {
 								Flashing {selectedBoard.name}
 								{flashPath ? ` at ${flashPath}` : ''}...
 							</h3>
-							<div className="prose mt-4 text-base text-zinc-500">Please wait while RatOS flashes your board.</div>
+							<div className="prose mt-4 text-base text-zinc-500">Please wait while VoronOS flashes your board.</div>
 							<MutationStatus {...flashViaPath} />
 						</div>
 					);

@@ -266,7 +266,7 @@ const ChangedFile: React.FC<ChangedFileProps> = (props) => {
 							Review changes
 						</Button>
 					) : (
-						<CheckIcon className="h-5 w-5 text-green-500 dark:text-brand-500" aria-hidden="true" />
+						<CheckIcon className="h-5 w-5 text-green-500 dark:text-green-500" aria-hidden="true" />
 					)}
 				</div>
 				<DropdownMenu>

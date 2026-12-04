@@ -22,7 +22,7 @@ export const Wizard: React.FC<WizardProps> = (props) => {
 		<>
 			<PrinterConnectionHeader
 				title={`${selectedPrinter?.name ?? 'Printer'} Setup`}
-				description={`RatOS ${version} @ ${ip}`}
+				description={`VoronOS ${version} @ ${ip}`}
 			/>
 			{/* Page body */}
 			<SetupSteps {...props} />

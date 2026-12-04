@@ -184,7 +184,7 @@ export const DiffModal: React.FC<DiffModalProps> = (props) => {
 				noClose={true}
 				wide="screen"
 				buttons={props.buttons}
-				body={`RatOS wants to make the following changes to ${props.fileName}. Do you want to accept these changes?`}
+				body={`VoronOS wants to make the following changes to ${props.fileName}. Do you want to accept these changes?`}
 				dismissText="Close"
 				titleActions={
 					<div className="relative flex flex-nowrap items-center gap-2 text-muted-foreground">
@@ -221,7 +221,7 @@ export const DiffModal: React.FC<DiffModalProps> = (props) => {
 						<div className="git-diff flex-1 overflow-y-auto scrollbar-thin scrollbar-thumb-zinc-400 scrollbar-thumb-rounded-md dark:scrollbar-thumb-zinc-600">
 							{props.fileName === 'printer.cfg' && props.changedOnDisk && (
 								<InfoMessage title="You might not need these changes" className="mb-4">
-									RatOS currently does not have the ability to port your customizations to generated code, and
+									VoronOS currently does not have the ability to port your customizations to generated code, and
 									printer.cfg is usually only regenerated when printer limit defaults have changed or you swap hardware
 									type. If you haven't changed hardware types, you can most likely ignore these changes.
 								</InfoMessage>
