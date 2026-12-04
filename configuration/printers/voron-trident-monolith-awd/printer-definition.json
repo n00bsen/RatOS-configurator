@@ -1,0 +1,162 @@
+{
+	"$schema": "../printer-definition.schema.json",
+	"name": "Trident (Monolith AWD)",
+	"description": "Voron Trident with the Monolith gantry in AWD (four XY motors), three leadscrew Z axes, 3 sizes",
+	"manufacturer": "Voron Design",
+	"documentationLink": "https://vorondesign.com/voron_trident",
+	"image": "voron-trident.png",
+	"template": "voron-trident-monolith-awd-printer.template.cfg",
+	"driverCountRequired": 8,
+	"sizes": {
+		"250": {
+			"x": 250,
+			"y": 250,
+			"z": 250
+		},
+		"300": {
+			"x": 300,
+			"y": 300,
+			"z": 250
+		},
+		"300 LDO Cube (Z 300)": {
+			"x": 300,
+			"y": 300,
+			"z": 300
+		},
+		"350": {
+			"x": 350,
+			"y": 350,
+			"z": 250
+		}
+	},
+	"speedLimits": {
+		"basic": {
+			"accel": 3000,
+			"velocity": 300,
+			"z_accel": 350,
+			"z_velocity": 15,
+			"travel_accel": 3000,
+			"travel_velocity": 300
+		},
+		"performance": {
+			"accel": 12000,
+			"velocity": 650,
+			"z_accel": 350,
+			"z_velocity": 15,
+			"travel_accel": 5000,
+			"travel_velocity": 600
+		}
+	},
+	"defaults": {
+		"board": "btt-kraken",
+		"toolheads": [
+			{
+				"axis": "x",
+				"extruder": "sherpa-mini",
+				"hotend": "rapido-plus",
+				"partFan": "4pin",
+				"hotendFan": "2pin",
+				"probe": "cartographer",
+				"xEndstop": "sensorless",
+				"yEndstop": "sensorless",
+				"toolboard": "btt-ebb36-12"
+			}
+		],
+		"rails": [
+			{
+				"axis": "x",
+				"axisDescription": "The B motor of the AWD CoreXY gantry, left side, primary motor with the endstop/sensorless homing",
+				"current": 0.8,
+				"performanceMode": {
+					"current": 1.5
+				},
+				"homingSpeed": 25,
+				"rotationDistance": 40,
+				"driver": "BTT-KRAKEN-2160-PLUS",
+				"stepper": "LDO-42STH48-2504AH-S45R",
+				"voltage": 48
+			},
+			{
+				"axis": "x1",
+				"axisDescription": "The second B motor of the AWD gantry (mirrors X, no endstop)",
+				"current": 0.8,
+				"performanceMode": {
+					"current": 1.5
+				},
+				"homingSpeed": 25,
+				"rotationDistance": 40,
+				"driver": "BTT-KRAKEN-2160-PLUS",
+				"stepper": "LDO-42STH48-2504AH-S45R",
+				"voltage": 48
+			},
+			{
+				"axis": "y",
+				"axisDescription": "The A motor of the AWD CoreXY gantry, right side, primary motor with the endstop/sensorless homing",
+				"current": 0.8,
+				"performanceMode": {
+					"current": 1.5
+				},
+				"homingSpeed": 25,
+				"rotationDistance": 40,
+				"driver": "BTT-KRAKEN-2160-PLUS",
+				"stepper": "LDO-42STH48-2504AH-S45R",
+				"voltage": 48
+			},
+			{
+				"axis": "y1",
+				"axisDescription": "The second A motor of the AWD gantry (mirrors Y, no endstop)",
+				"current": 0.8,
+				"performanceMode": {
+					"current": 1.5
+				},
+				"homingSpeed": 25,
+				"rotationDistance": 40,
+				"driver": "BTT-KRAKEN-2160-PLUS",
+				"stepper": "LDO-42STH48-2504AH-S45R",
+				"voltage": 48
+			},
+			{
+				"axis": "z",
+				"axisDescription": "The Z motor located on the front left of the bottom of the printer",
+				"current": 0.6,
+				"performanceMode": {
+					"current": 0.6
+				},
+				"driver": "BTT-KRAKEN-2160",
+				"stepper": "LDO-42STH40-1684CL350E",
+				"rotationDistance": 4,
+				"homingSpeed": 8
+			},
+			{
+				"axis": "z1",
+				"axisDescription": "The Z motor located on the rear center of the bottom of the printer",
+				"current": 0.6,
+				"performanceMode": {
+					"current": 0.6
+				},
+				"driver": "BTT-KRAKEN-2160",
+				"stepper": "LDO-42STH40-1684CL350E",
+				"rotationDistance": 4
+			},
+			{
+				"axis": "z2",
+				"axisDescription": "The Z motor located on the front right of the bottom of the printer",
+				"current": 0.6,
+				"performanceMode": {
+					"current": 0.6
+				},
+				"driver": "BTT-KRAKEN-2160",
+				"stepper": "LDO-42STH40-1684CL350E",
+				"rotationDistance": 4
+			},
+			{
+				"axis": "extruder",
+				"axisDescription": "The extruder motor used for your toolhead",
+				"current": 0.35,
+				"driver": "BTT-TMC2209-13",
+				"stepper": "LDO-36STH17-1004AHG",
+				"rotationDistance": 0
+			}
+		]
+	}
+}
