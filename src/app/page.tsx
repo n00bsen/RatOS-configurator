@@ -156,7 +156,7 @@ export default function Page() {
 													: printerState === 'printing'
 														? 'yellow'
 														: printerState === 'standby'
-															? 'brand'
+															? 'ratos'
 															: 'gray'
 							}
 						>

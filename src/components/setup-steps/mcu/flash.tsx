@@ -125,7 +125,7 @@ export const MCUFlashing = (props: MCUStepScreenProps) => {
 		content = (
 			<Fragment>
 				<h3 className="text-xl font-medium text-zinc-900 dark:text-zinc-100">
-					<CheckCircleIcon className="relative -top-0.5 inline h-7 w-7 text-brand-700 dark:text-brand-500" />{' '}
+					<CheckCircleIcon className="relative -top-0.5 inline h-7 w-7 text-ratos-700 dark:text-ratos-500" />{' '}
 					{selectedBoard?.name} detected
 				</h3>
 				{dfuReminder}

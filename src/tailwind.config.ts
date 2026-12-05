@@ -51,7 +51,21 @@ export default {
 				'accordion-up': 'accordion-up 0.2s ease-out',
 			},
 			colors: {
+				// brand follows --brand-* (RatOS green, Voron red when a Voron printer is selected, see styles/globals.css)
 				brand: {
+					50: 'hsl(var(--brand-50) / <alpha-value>)',
+					100: 'hsl(var(--brand-100) / <alpha-value>)',
+					200: 'hsl(var(--brand-200) / <alpha-value>)',
+					300: 'hsl(var(--brand-300) / <alpha-value>)',
+					400: 'hsl(var(--brand-400) / <alpha-value>)',
+					500: 'hsl(var(--brand-500) / <alpha-value>)',
+					600: 'hsl(var(--brand-600) / <alpha-value>)',
+					700: 'hsl(var(--brand-700) / <alpha-value>)',
+					800: 'hsl(var(--brand-800) / <alpha-value>)',
+					900: 'hsl(var(--brand-900) / <alpha-value>)',
+				},
+				// fixed RatOS green for status colours that must not change with the printer
+				ratos: {
 					50: '#f2ffe1',
 					100: '#deffcc',
 					200: '#bdff99',
@@ -150,7 +164,9 @@ export default {
 function addVariablesForColors({ addBase, theme }: any) {
 	let allColors = flattenColorPalette(theme('colors'));
 	let newVars = Object.fromEntries(
-		Object.entries(allColors).map(([key, val]) => {
+		Object.entries(allColors)
+			.filter(([key]) => !key.startsWith('brand-'))
+			.map(([key, val]) => {
 			const parsed = convert.hex.hsl(val);
 			return [`--${key}`, val.startsWith('#') ? `${parsed[0]} ${parsed[1]}% ${parsed[2]}%` : val];
 		}),

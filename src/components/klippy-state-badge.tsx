@@ -34,7 +34,7 @@ export const KlippyStateBadge: React.FC<Props> = (props) => {
 			color = 'red';
 			break;
 		case 'ready':
-			color = 'brand';
+			color = 'ratos';
 			break;
 		case 'shutdown':
 			color = 'orange';

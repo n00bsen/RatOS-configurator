@@ -15,6 +15,7 @@ export const badgeColorOptions = z.union([
 	z.literal('purple'),
 	z.literal('pink'),
 	z.literal('brand'),
+	z.literal('ratos'),
 	z.literal('gray'),
 	z.literal('plain'),
 ]);
@@ -33,6 +34,7 @@ export const badgeTextColorStyle = cva('', {
 			purple: 'text-purple-700 dark:text-purple-400',
 			pink: 'text-pink-700 dark:text-pink-400',
 			brand: 'text-brand-700 dark:text-brand-400',
+			ratos: 'text-ratos-700 dark:text-ratos-400',
 			gray: 'text-zinc-600 dark:text-zinc-400',
 			plain: 'text-zinc-900 dark:text-zinc-100',
 		} satisfies { [key in z.infer<typeof badgeColorOptions>]: string },
@@ -54,6 +56,7 @@ export const badgeBackgroundColorStyle = cva('', {
 			purple: 'bg-purple-50 dark:bg-purple-400/10',
 			pink: 'bg-pink-50 dark:bg-pink-400/10',
 			brand: 'bg-brand-100 dark:bg-brand-400/10',
+			ratos: 'bg-ratos-100 dark:bg-ratos-400/10',
 			gray: 'bg-zinc-50 dark:bg-zinc-400/10',
 			plain: 'bg-zinc-900/10 dark:bg-zinc-100/10',
 		} satisfies { [key in z.infer<typeof badgeColorOptions>]: string },
@@ -75,6 +78,7 @@ export const badgeBorderColorStyle = cva('', {
 			purple: 'border-purple-700/10 dark:border-purple-400/30 ring-purple-700/10 dark:ring-purple-400/30',
 			pink: 'border-pink-700/10 dark:border-pink-400/20 ring-pink-700/10 dark:ring-pink-400/20',
 			brand: 'border-brand-600/40 dark:border-brand-400/30 ring-brand-600/40 dark:ring-brand-400/30',
+			ratos: 'border-ratos-600/40 dark:border-ratos-400/30 ring-ratos-600/40 dark:ring-ratos-400/30',
 			gray: 'border-zinc-500/10 dark:border-zinc-400/20 ring-zinc-500/10 dark:ring-zinc-400/20',
 			plain: 'border-zinc-900 dark:border-zinc-100 ring-zinc-900 dark:ring-zinc-100',
 		} satisfies { [key in z.infer<typeof badgeColorOptions>]: string },
@@ -148,6 +152,11 @@ const badgeStyle = cva('flex-0 inline-flex w-auto items-center rounded-md font-m
 				badgeBackgroundColorStyle({ color: 'brand' }),
 				badgeBorderColorStyle({ color: 'brand' }),
 				badgeTextColorStyle({ color: 'brand' }),
+			],
+			ratos: [
+				badgeBackgroundColorStyle({ color: 'ratos' }),
+				badgeBorderColorStyle({ color: 'ratos' }),
+				badgeTextColorStyle({ color: 'ratos' }),
 			],
 			gray: [
 				badgeBackgroundColorStyle({ color: 'gray' }),

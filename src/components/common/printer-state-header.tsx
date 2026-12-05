@@ -97,7 +97,7 @@ export const PrinterStateHeader: React.FC<{ title?: string; description: string 
 											: printerState === 'printing'
 												? 'yellow'
 												: printerState === 'standby'
-													? 'brand'
+													? 'ratos'
 													: 'gray'
 					}
 				>

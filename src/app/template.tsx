@@ -15,6 +15,7 @@ import { MenuBarProvider, TopMenu, useMenuBarProvider } from '@/app/topmenu';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { Toaster } from '@/components/ui/sonner';
 import { NoSSR } from '@/components/common/no-ssr';
+import { BrandTheme } from '@/components/common/brand-theme';
 
 // Create a client
 const queryClient = new QueryClient();
@@ -35,6 +36,7 @@ function Template({ children }: { children: React.ReactNode }) {
 	return (
 		<QueryClientProvider client={queryClient}>
 			<RecoilRoot>
+				<BrandTheme />
 				<SyncWithMoonraker>
 					<TooltipProvider>
 						<MenuBarProvider {...menu.providerProps}>
