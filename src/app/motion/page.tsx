@@ -14,7 +14,7 @@ const LoadScreen: React.FC = () => {
 					Loading printer configuration...
 				</h3>
 				<p className="mt-2 max-w-4xl text-sm text-zinc-500 dark:text-zinc-400">
-					Please wait while VoronOS loads your printer configuration
+					Please wait while RatOS loads your printer configuration
 				</p>
 			</div>
 			<div className="mt-4 flex h-48 items-center justify-center">

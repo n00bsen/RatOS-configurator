@@ -167,7 +167,7 @@ export const WifiSetup: React.FC<StepScreenProps> = (props) => {
 		!rebootMutation.isError ? (
 			<Modal
 				title="Settings saved!"
-				body={`VoronOS is now setup to connect to ${selectedNetwork.ssid}! Your raspberry pi will now reboot, and join your local wifi network. Click the button below to reboot the pi and close this window. You can then reconnect to your local network where http://${hostname}.local/ should be available in a few minutes. If RatOS fails to join ${selectedNetwork.ssid}, it will recreate the "ratos" hotspot and you'll have to try again.`}
+				body={`RatOS is now setup to connect to ${selectedNetwork.ssid}! Your raspberry pi will now reboot, and join your local wifi network. Click the button below to reboot the pi and close this window. You can then reconnect to your local network where http://${hostname}.local/ should be available in a few minutes. If RatOS fails to join ${selectedNetwork.ssid}, it will recreate the "ratos" hotspot and you'll have to try again.`}
 				content={
 					<Banner color="yellow" title="Premature power removal can cause SD card corruption" Icon={RefreshCcw}>
 						Make sure to go to <a href="http://${hostname}.local/config">the machine tab in mainsail</a> and update all

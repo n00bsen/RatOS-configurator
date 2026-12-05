@@ -62,7 +62,7 @@ export const PrinterStateHeader: React.FC<{ title?: string; description: string 
 	const printerStateQuery = usePrinterObjectQuery('print_stats');
 	const printerState = printerStateQuery.data?.print_stats.state;
 	const breadCrumbs = useMemo(() => {
-		const crumbs: string[] = [printerName.data ?? 'VoronOS'];
+		const crumbs: string[] = [printerName.data ?? 'RatOS'];
 		if (klippyState.isLoading) {
 			crumbs.push('Loading...');
 		} else if (savedPrinter?.name) {
@@ -97,7 +97,7 @@ export const PrinterStateHeader: React.FC<{ title?: string; description: string 
 											: printerState === 'printing'
 												? 'yellow'
 												: printerState === 'standby'
-													? 'green'
+													? 'brand'
 													: 'gray'
 					}
 				>
@@ -118,7 +118,7 @@ export const PrinterConnectionHeader: React.FC<{ title?: string; description: st
 	const klippyState = useMoonrakerQuery('server.info');
 	const isClient = useIsClient();
 	const breadCrumbs = useMemo(() => {
-		const crumbs: string[] = [printerName.data ?? 'VoronOS'];
+		const crumbs: string[] = [printerName.data ?? 'RatOS'];
 		if (klippyState.isLoading) {
 			crumbs.push('Loading...');
 		} else if (savedPrinter?.name) {
@@ -152,9 +152,9 @@ export const PrinterConnectionHeader: React.FC<{ title?: string; description: st
 export const PrinterStateLoadingHeader: React.FC = () => (
 	<PrinterHeader
 		stateColorClass="bg-gray-400/10 text-gray-400"
-		breadcrumb={['VoronOS', 'Loading...']}
+		breadcrumb={['RatOS', 'Loading...']}
 		title="Loading printer state..."
-		description="Please wait while VoronOS loads your printer state"
+		description="Please wait while RatOS loads your printer state"
 		badges={
 			<div className="flex space-x-1 sm:flex-row-reverse sm:justify-end sm:space-x-2 sm:space-y-0 md:flex-row">
 				<KlippyStateBadge />

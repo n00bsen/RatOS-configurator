@@ -163,7 +163,7 @@ export const ConfirmToolhead: React.FC<ConfirmToolheadProps> = (props) => {
 								</div>
 								{toolhead.getToolboard()?.alternativePT1000Resistor && toolhead.getThermistor() === 'PT1000' && (
 									<div className="col-span-full">
-										<WarningMessage title="VoronOS uses your toolboards alternate pullup resistor setting">
+										<WarningMessage title="RatOS uses your toolboards alternate pullup resistor setting">
 											Your toolboard has an option to use a separate pullup resistor for PT1000 sensors. This is usually
 											done by inserting a jumper. Make sure you read the documentation for your board on how to enable
 											the alternative resistor or you'll get ADC temperature errors in klipper.

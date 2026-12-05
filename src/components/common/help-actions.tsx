@@ -70,7 +70,7 @@ export const useHelpActions = () => {
 	const onClickFlash = useCallback(() => {
 		setFlashModalContent({
 			title: 'Flash Firmware',
-			body: 'Please wait while VoronOS is flashing your connected boards...',
+			body: 'Please wait while RatOS is flashing your connected boards...',
 			dismissText: 'Close',
 			dismissVariant: 'primary',
 		});
@@ -106,7 +106,7 @@ export const useHelpActions = () => {
 	const onClickSymlink = useCallback(() => {
 		setSymlinkModalContent({
 			title: 'Symlink Extensions',
-			body: 'Please wait while VoronOS is symlinking klippy extensions...',
+			body: 'Please wait while RatOS is symlinking klippy extensions...',
 			dismissText: 'Close',
 			dismissVariant: 'primary',
 		});
@@ -143,7 +143,7 @@ export const useHelpActions = () => {
 		(e: React.MouseEvent) => {
 			setBeaconModalContent({
 				title: 'Flashing Beacon Firmware',
-				body: 'Please wait while VoronOS runs the beacon update script...',
+				body: 'Please wait while RatOS runs the beacon update script...',
 				dismissText: 'Close',
 			});
 			setIsBeaconModalOpen(true);

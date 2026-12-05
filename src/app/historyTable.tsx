@@ -46,7 +46,7 @@ const getHistoryStateFillColor = (status: MoonrakerHistoryJob['status']) => {
 		case 'in_progress':
 			return 'bg-sky-500/10 text-sky-500 dark:bg-sky-400/10 dark:text-sky-400';
 		default:
-			return 'bg-green-500/10 text-green-500 dark:bg-green-400/10 dark:text-green-400';
+			return 'bg-brand-500/10 text-brand-500 dark:bg-brand-400/10 dark:text-brand-400';
 	}
 };
 const getHistoryStateTextColor = (status: MoonrakerHistoryJob['status']) => {
@@ -61,7 +61,7 @@ const getHistoryStateTextColor = (status: MoonrakerHistoryJob['status']) => {
 		case 'in_progress':
 			return 'text-sky-900/80 dark:text-sky-100/80';
 		default:
-			return 'text-green-900/80 dark:text-green-100/80';
+			return 'text-brand-900/80 dark:text-brand-100/80';
 	}
 };
 

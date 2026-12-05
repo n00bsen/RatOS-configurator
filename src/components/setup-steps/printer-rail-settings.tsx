@@ -413,7 +413,7 @@ export const PrinterRailSettings: React.FC<PrinterRailSettingsProps> = (props) =
 						)}
 						{matchingPreset != null && (
 							<Banner Icon={LightBulbIcon} color="brand" title="Driver tuning applied!" className="col-span-full">
-								VoronOS preset applied automatically.
+								RatOS preset applied automatically.
 							</Banner>
 						)}
 						{matchingPreset?.run_current !== defaultPreset?.run_current &&
@@ -425,7 +425,7 @@ export const PrinterRailSettings: React.FC<PrinterRailSettingsProps> = (props) =
 									title="Recommended tuning preset available at different current"
 									className="col-span-full"
 								>
-									VoronOS has a recommended preset for your current settings at {recommendedPreset.run_current}A. You can{' '}
+									RatOS has a recommended preset for your current settings at {recommendedPreset.run_current}A. You can{' '}
 									<span
 										className="cursor-pointer font-bold underline hover:no-underline"
 										onClick={() => setCurrent(recommendedPreset.run_current)}

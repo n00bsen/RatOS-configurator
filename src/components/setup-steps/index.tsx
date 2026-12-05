@@ -67,7 +67,7 @@ const makeSteps = (toolheads: ToolheadConfiguration<any>[], isConfigValid: boole
 		id: getNextIndex(),
 		name: 'Hardware Selection',
 		canBeSkippedTo: isConfigValid,
-		description: 'Tell VoronOS about that hardware you have installed on your printer',
+		description: 'Tell RatOS about that hardware you have installed on your printer',
 		href: '#',
 		renderScreen: (screenProps) => <HardwareSelection {...screenProps} key={screenProps.key} />,
 	});
@@ -104,7 +104,7 @@ const LoadScreen: React.FC = () => {
 					Loading printer configuration...
 				</h3>
 				<p className="mt-2 max-w-4xl text-sm text-zinc-500 dark:text-zinc-400">
-					Please wait while VoronOS loads your printer configuration
+					Please wait while RatOS loads your printer configuration
 				</p>
 			</div>
 			<div className="mt-4 flex h-48 items-center justify-center">
