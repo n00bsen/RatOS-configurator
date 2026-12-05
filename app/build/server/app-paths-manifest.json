@@ -10,8 +10,8 @@
   "/motion/page": "app/motion/page.js",
   "/toolhead/page": "app/toolhead/page.js",
   "/update-logs/page": "app/update-logs/page.js",
-  "/analysis/page": "app/analysis/page.js",
   "/wizard/page": "app/wizard/page.js",
+  "/analysis/page": "app/analysis/page.js",
   "/analysis/macros/page": "app/analysis/macros/page.js",
   "/analysis/macros/new/page": "app/analysis/macros/new/page.js"
 }

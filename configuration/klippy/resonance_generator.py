@@ -6,6 +6,7 @@
 # Modified by Mikkel Schmidt to generate resonances at a static frequency 
 #
 # This file may be distributed under the terms of the GNU GPLv3 license.
+import inspect
 from toolhead import ToolHead
 from . import resonance_tester
 
@@ -56,10 +57,12 @@ class VibrationGenerator:
             t_seg = .25 / freq
             accel = self.accel_per_hz * freq
             max_v = accel * t_seg
-            toolhead.cmd_M204(self.gcode.create_gcode_command(
-                "M204", "M204", {"S": accel}))
+            # toolhead.cmd_M204 moved to ToolHeadCommandHelper in newer Klipper/Kalico,
+            # the registered G-code command works everywhere
+            self.gcode.run_script_from_command("M204 S%.3f" % (accel,))
             L = .5 * accel * t_seg**2
-            dX, dY = axis.get_point(L)
+            # Klipper returns (x, y, z), Kalico and older versions (x, y)
+            dX, dY = axis.get_point(L)[:2]
             nX = X + sign * dX
             nY = Y + sign * dY
             toolhead.move([nX, nY, Z, E], max_v)
@@ -82,7 +85,14 @@ class ResonanceGenerator:
         self.printer = config.get_printer()
         self.oscillator = VibrationGenerator(config)
         tester_config = config.getsection('resonance_tester')
-        self.generator = resonance_tester.VibrationPulseTest(tester_config)
+        if hasattr(resonance_tester, 'VibrationPulseTest'):
+            # Older Klipper: one object generates and runs the test
+            self.generator = resonance_tester.VibrationPulseTest(tester_config)
+            self.executor = None
+        else:
+            # Klipper >= 2025 and Kalico: test sequence generator and executor are split
+            self.generator = resonance_tester.VibrationPulseTestGenerator(tester_config)
+            self.executor = resonance_tester.ResonanceTestExecutor(tester_config)
 
         self.gcode = self.printer.lookup_object('gcode')
         self.gcode.register_command("OSCILLATE",
@@ -113,7 +123,7 @@ class ResonanceGenerator:
         if not isinstance(toolhead, ToolHead):
             raise gcmd.error("Toolhead is not available")
 
-        self.generator.prepare_test(gcmd)
+        self._prepare_generator(gcmd)
 
         gcmd.respond_info(
                 "Generating oscillations at (%.3f, %.3f, %.3f)" % tuple(toolhead.get_position()[:3]))
@@ -124,7 +134,18 @@ class ResonanceGenerator:
                 gcmd.respond_info("Testing axis %s" % axis.get_name())
 
             # Generate moves
-            self.generator.run_test(axis, gcmd)
+            if self.executor is None:
+                self.generator.run_test(axis, gcmd)
+            else:
+                self.executor.run_test(self.generator.gen_test(), axis, gcmd)
+
+    def _prepare_generator(self, gcmd):
+        prepare = self.generator.prepare_test
+        # Klipper's generator takes the 'is_z' flag, Kalico's and the old class do not
+        if 'is_z' in inspect.signature(prepare).parameters:
+            prepare(gcmd, False)
+        else:
+            prepare(gcmd)
 
     def _get_max_calibration_freq(self):
         return 1.5 * self.generator.get_max_freq()

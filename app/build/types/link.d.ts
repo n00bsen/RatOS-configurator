@@ -40,8 +40,8 @@ declare namespace __next_route_internal_types__ {
     | `/motion`
     | `/toolhead`
     | `/update-logs`
-    | `/analysis`
     | `/wizard`
+    | `/analysis`
     | `/analysis/macros`
     | `/analysis/macros/new`
   type DynamicRoutes<T extends string = string> = 
