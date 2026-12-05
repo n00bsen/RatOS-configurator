@@ -700,6 +700,15 @@ export const constructKlipperConfigHelpers = async (
 					});
 				} else {
 					section.push(`uart_pin: ${utils.getRailPinValue(rail.axis, '_uart_pin')}`);
+					// Boards with separate RX/TX pins (e.g. LDO Nitehawk 36) define e_tx_pin as well
+					try {
+						const txPin = utils.getRailPinValue(rail.axis, '_tx_pin');
+						if (txPin) {
+							section.push(`tx_pin: ${txPin}`);
+						}
+					} catch (e) {
+						// no separate TX pin on this board
+					}
 				}
 			}
 			if (rail.driver.protocol === 'SPI') {

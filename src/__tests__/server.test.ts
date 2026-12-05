@@ -646,6 +646,40 @@ describe('server', async () => {
 			});
 		});
 	});
+	describe('LDO kit Trident (Leviathan + Nitehawk-36)', async () => {
+		const { splitRes, annotatedLines, config } = await loadConfig(
+			path.join(__dirname, 'fixtures', 'voron-trident-ldo-300.json'),
+		);
+		const out = splitRes.join('\n');
+		test('produces valid config', async () => {
+			expectValidConfig(config, splitRes, annotatedLines);
+			expect(config.controlboard.id).toEqual('ldo-leviathan-12');
+			expect(config.toolheads[0].toolboard?.id).toEqual('ldo-nitehawk-36');
+			expect(config.size.z).toEqual(300);
+			expect(out).toContain('position_max: 300');
+		});
+		test('XY on the HV drivers, Z on the 2209 slots, extruder on the Nitehawk', () => {
+			expect(config.rails.find((r) => r.axis === PrinterAxis.x)?.motorSlot).toEqual('HV-STEPPER-0');
+			expect(config.rails.find((r) => r.axis === PrinterAxis.y)?.motorSlot).toEqual('HV-STEPPER-1');
+			expect(config.rails.find((r) => r.axis === PrinterAxis.z2)?.motorSlot).toEqual('STEPPER-2');
+			expect(config.rails.find((r) => r.axis === PrinterAxis.extruder)?.motorSlot).toBeUndefined();
+		});
+		test('Nitehawk TMC2209 gets separate UART RX and TX pins', () => {
+			const section = out.split('[tmc2209 extruder]')[1] ?? '';
+			expect(section).toContain('uart_pin: toolboard_t0:gpio0');
+			expect(section).toContain('tx_pin: toolboard_t0:gpio1');
+		});
+		test('bed thermistor is on TH1 like in the LDO kit config', () => {
+			expect(out).toMatch(/\[heater_bed\]\s*\n(#[^\n]*\n)?\s*sensor_pin: PA2/);
+		});
+		test('inductive probe, no Cartographer', () => {
+			expect(out).not.toContain('cartographer');
+		});
+		test('other toolboards do not get a tx_pin', async () => {
+			const other = await loadConfig(path.join(__dirname, 'fixtures', 'voron-trident-300.json'));
+			expect(other.splitRes.join('\n')).not.toContain('tx_pin:');
+		});
+	});
 	describe('printer defaults', async () => {
 		const printers = await getPrinters();
 		describe.each(printers)('can generate a default config for $manufacturer $name', async (printer) => {
