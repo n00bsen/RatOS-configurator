@@ -18,7 +18,7 @@
 			"yAccelerometer": "toolboard"
 		}
 	],
-	"size": "300",
+	"size": 300,
 	"controllerFan": "2pin",
 	"performanceMode": true,
 	"stealthchop": false,

@@ -18,7 +18,11 @@
 			"yAccelerometer": "toolboard"
 		}
 	],
-	"size": "300 LDO Cube (Z 300)",
+	"size": {
+		"x": 300,
+		"y": 300,
+		"z": 300
+	},
 	"controllerFan": "2pin",
 	"performanceMode": false,
 	"stealthchop": false,

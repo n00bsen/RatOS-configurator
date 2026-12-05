@@ -4,7 +4,6 @@
 	"toolheads": [
 		{
 			"thermistor": "ATC Semitec 104NT-4-R025H42G",
-			"toolboard": null,
 			"xEndstop": "sensorless",
 			"yEndstop": "sensorless",
 			"extruder": "sherpa-mini",
@@ -18,7 +17,11 @@
 			"yAccelerometer": "controlboard"
 		}
 	],
-	"size": "300 LDO Cube (Z 300)",
+	"size": {
+		"x": 300,
+		"y": 300,
+		"z": 300
+	},
 	"controllerFan": "2pin",
 	"performanceMode": false,
 	"stealthchop": false,
