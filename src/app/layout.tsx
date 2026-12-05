@@ -8,8 +8,8 @@ import { type Metadata } from 'next';
 
 export const metadata: Metadata = {
 	title: {
-		template: '%s - RatOS Configurator',
-		default: 'RatOS Configurator',
+		template: '%s - RatOS x Voron Configurator',
+		default: 'RatOS x Voron Configurator',
 	},
 };
 
