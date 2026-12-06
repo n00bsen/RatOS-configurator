@@ -1,6 +1,7 @@
 name: "CI"
 env:
-  RATOS_CONFIGURATION_PATH: ${{ github.workspace }}/ratos-configurator/configuration
+  # VoronOS: the printers, boards and extruders live in the RatOS-configuration fork, not in the in-tree copy
+  RATOS_CONFIGURATION_PATH: ${{ github.workspace }}/ratos-configuration
   KLIPPER_CONFIG_PATH: ${{ github.workspace }}/config
   RATOS_SCRIPT_DIR: ${{ github.workspace }}/ratos-configurator/src/scripts
   KLIPPER_DIR: ${{ github.workspace }}/klipper
@@ -36,6 +37,13 @@ jobs:
           repository: ${{ github.repository }}
           path: "ratos-configurator"
           fetch-tags: true
+
+      - name: Checkout RatOS-configuration (VoronOS fork)
+        uses: actions/checkout@v4
+        with:
+          repository: n00bsen/RatOS-configuration
+          ref: v2.1.x
+          path: "ratos-configuration"
 
       - name: Write environment variables to .env.local
         run: |

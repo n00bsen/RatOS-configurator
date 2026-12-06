@@ -1,11 +1,9 @@
 # .github/workflows/publish.yml
 name: Publish to staging/v2.1.x-deployment-2
+# VoronOS: the deployment branch is built locally (infra/voronos/build-deploy-branch.sh), not automatically after CI,
+# because the automatic build does not know the RatOS-configuration fork overlay.
 on:
-  workflow_run:
-    workflows: ["CI"] # runs after CI workflow
-    branches: ["v2.1.x"]
-    types:
-      - completed
+  workflow_dispatch:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.head_ref || github.ref_name }}
@@ -16,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     name: Build and Push
     steps:
-      - if: github.event.workflow_run.conclusion != 'success'
+      - if: github.event_name == 'workflow_run' && github.event.workflow_run.conclusion != 'success'
         run: |
           echo "CI step didn't pass, exiting"
           exit 1
