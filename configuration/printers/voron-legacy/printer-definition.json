@@ -6,7 +6,7 @@
 	"documentationLink": "https://github.com/VoronDesign/Voron-Legacy",
 	"image": "voron-v0.png",
 	"template": "voron-legacy-printer.template.cfg",
-	"driverCountRequired": 4,
+	"driverCountRequired": 5,
 	"sizes": {
 		"235": {
 			"x": 235,

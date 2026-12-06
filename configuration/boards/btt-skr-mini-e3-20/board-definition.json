@@ -1,0 +1,65 @@
+{
+	"$schema": "../board-definition.schema.json",
+	"name": "SKR Mini E3 V2.0",
+	"manufacturer": "BIGTREETECH",
+	"id": "btt-skr-mini-e3-20",
+	"firmwareBinaryName": "firmware-btt-skr-mini-e3-20.bin",
+	"compileScript": "compile.sh",
+	"flashScript": "flash.sh",
+	"driverCount": 4,
+	"driverVoltages": [
+		24
+	],
+	"disableAutoFlash": true,
+	"integratedDrivers": {
+		"x": "BTT-TMC2209-13",
+		"y": "BTT-TMC2209-13",
+		"z": "BTT-TMC2209-13",
+		"extruder": "BTT-TMC2209-13"
+	},
+	"motorSlots": {
+		"X": {
+			"title": "X",
+			"enable_pin": "PB14",
+			"step_pin": "PB13",
+			"dir_pin": "PB12",
+			"uart_pin": "PC11",
+			"diag_pin": "PC0",
+			"endstop_pin": "PC0",
+			"tx_pin": "PC10"
+		},
+		"Y": {
+			"title": "Y",
+			"enable_pin": "PB11",
+			"step_pin": "PB10",
+			"dir_pin": "PB2",
+			"uart_pin": "PC11",
+			"diag_pin": "PC1",
+			"endstop_pin": "PC1",
+			"tx_pin": "PC10"
+		},
+		"Z": {
+			"title": "Z",
+			"enable_pin": "PB1",
+			"step_pin": "PB0",
+			"dir_pin": "PC5",
+			"uart_pin": "PC11",
+			"diag_pin": "PC2",
+			"endstop_pin": "PC2",
+			"tx_pin": "PC10"
+		},
+		"E0": {
+			"title": "E0",
+			"enable_pin": "PD2",
+			"step_pin": "PB3",
+			"dir_pin": "PB4",
+			"uart_pin": "PC11",
+			"diag_pin": "PC15",
+			"endstop_pin": "PC15",
+			"tx_pin": "PC10"
+		}
+	},
+	"documentationLink": "https://github.com/bigtreetech/SKR-mini-E3",
+	"flashInstructions": "The board is flashed from an SD card: copy the firmware to the card as firmware.bin and restart the board with the card inserted.",
+	"hasQuirksFiles": true
+}

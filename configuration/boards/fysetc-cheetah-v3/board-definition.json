@@ -1,0 +1,58 @@
+{
+	"$schema": "../board-definition.schema.json",
+	"name": "Cheetah V3.0",
+	"manufacturer": "FYSETC",
+	"id": "fysetc-cheetah-v3",
+	"firmwareBinaryName": "firmware-fysetc-cheetah-v3.bin",
+	"compileScript": "compile.sh",
+	"flashScript": "flash.sh",
+	"driverCount": 4,
+	"driverVoltages": [
+		24
+	],
+	"disableAutoFlash": true,
+	"integratedDrivers": {
+		"x": "BTT-TMC2209-13",
+		"y": "BTT-TMC2209-13",
+		"z": "BTT-TMC2209-13",
+		"extruder": "BTT-TMC2209-13"
+	},
+	"motorSlots": {
+		"X": {
+			"title": "X",
+			"enable_pin": "PC3",
+			"step_pin": "PC0",
+			"dir_pin": "PC1",
+			"uart_pin": "PB3",
+			"diag_pin": "PA2",
+			"endstop_pin": "PA2"
+		},
+		"Y": {
+			"title": "Y",
+			"enable_pin": "PC15",
+			"step_pin": "PC14",
+			"dir_pin": "PC13",
+			"uart_pin": "PB3",
+			"diag_pin": "PA3",
+			"endstop_pin": "PA3"
+		},
+		"Z": {
+			"title": "Z",
+			"enable_pin": "PC2",
+			"step_pin": "PB4",
+			"dir_pin": "PB5",
+			"uart_pin": "PB3",
+			"diag_pin": "PC4",
+			"endstop_pin": "PC4"
+		},
+		"E0": {
+			"title": "E0",
+			"enable_pin": "PD2",
+			"step_pin": "PB2",
+			"dir_pin": "PA15",
+			"uart_pin": "PB3"
+		}
+	},
+	"documentationLink": "https://github.com/FYSETC/Cheetah_V3.0",
+	"hasQuirksFiles": true
+}

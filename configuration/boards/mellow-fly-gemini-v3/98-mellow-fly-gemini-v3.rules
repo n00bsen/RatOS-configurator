@@ -1,0 +1,2 @@
+# Fly Gemini V3
+SUBSYSTEMS=="usb", ATTRS{idProduct}=="614e",  ATTRS{idVendor}=="1d50", ATTRS{serial}=="mellow-fly-gemini-v3", ACTION=="add", SYMLINK+="mellow-fly-gemini-v3", RUN+="/home/pi/printer_data/config/RatOS/scripts/klipper-mcu-added.sh"
