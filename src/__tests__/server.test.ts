@@ -796,6 +796,27 @@ describe('server', async () => {
 			expect(out).not.toContain('temperature_mcu');
 		});
 	});
+	describe('Trident with a Beacon probe', async () => {
+		test('renders valid config and the Beacon reminders', async () => {
+			const { splitRes, annotatedLines, config } = await loadConfig(
+				path.join(__dirname, 'fixtures', 'voron-trident-beacon-300.json'),
+			);
+			expectValidConfig(config, splitRes, annotatedLines);
+			const out = splitRes.join('\n');
+			expect(out).toContain('[include RatOS/z-probe/beacon.cfg]');
+			expect(out).toContain('endstop_pin: probe:z_virtual_endstop');
+		});
+		test.each([
+			['voron-trident-beacon-300.json', '#[beacon]', '#y_offset: 22.5'],
+			['voron-trident-300.json', '#[mcu cartographer]', '#canbus_uuid:'],
+		])('printer.cfg of %s carries an override block for the probe mount', async (fixture, ...needles) => {
+			const files = await getFilesToWrite(await loadSerializedConfig(path.join(__dirname, 'fixtures', fixture)));
+			const printerCfg = files.find((f) => f.fileName === 'printer.cfg')?.content ?? '';
+			for (const needle of needles) {
+				expect(printerCfg).toContain(needle);
+			}
+		});
+	});
 	describe('Voron Tap on a V2.4', async () => {
 		test('includes the Tap probe without offsets and uses the probe pin', async () => {
 			const { splitRes, annotatedLines, config } = await loadConfig(

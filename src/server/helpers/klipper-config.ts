@@ -921,11 +921,22 @@ export const constructKlipperConfigHelpers = async (
 							const reminder: string[] = [];
 							reminder.push('# REMEMBER TO CALIBRATE YOUR BEACON!');
 							reminder.push('# Run BEACON_RATOS_CALIBRATE for automatic calibration.');
+							reminder.push(
+								'# CHECK THE BEACON SERIAL AND ITS X/Y OFFSETS: the defaults in RatOS/z-probe/beacon.cfg (serial /dev/beacon, y_offset 22.5) are for Rat Rig toolheads.',
+							);
+							reminder.push('# Measure your mount and override them in the [beacon] block below.');
 							// Don't emit zero_reference_position until we have versioned compensation meshes and we've done more testing.
 							// result.push('# Offset mesh relative to the z height at home position');
 							// result.push('[bed_mesh]');
 							// result.push(`zero_reference_position: ${config.size.x / 2},${config.size.y / 2}`);
 							extrasGenerator.addReminder(reminder.join('\n'));
+							result.push(
+								'# Beacon: uncomment and set what differs from the RatOS defaults (offsets are from the nozzle tip to the coil centre)',
+							);
+							result.push('#[beacon]');
+							result.push('#serial: /dev/serial/by-id/usb-Beacon_Beacon_RevH_XXXXXXXX-if00 # ls /dev/serial/by-id/');
+							result.push('#x_offset: 0');
+							result.push('#y_offset: 22.5');
 						}
 						break;
 					case 'cartographer':
@@ -935,6 +946,15 @@ export const constructKlipperConfigHelpers = async (
 							reminder.push('# REMEMBER TO SET THE CARTOGRAPHER SERIAL OR CANBUS UUID AND ITS X/Y OFFSETS IN YOUR PRINTER.CFG!');
 							reminder.push('# Then run CARTOGRAPHER_SCAN_CALIBRATE and CARTOGRAPHER_TOUCH_CALIBRATE.');
 							extrasGenerator.addReminder(reminder.join('\n'));
+							result.push(
+								'# Cartographer: set the serial (USB) or the CAN UUID and the offsets of your mount (nozzle tip to coil centre)',
+							);
+							result.push('#[mcu cartographer]');
+							result.push('#serial: /dev/serial/by-id/usb-Cartographer_XXXXXXXX-if00 # ls /dev/serial/by-id/');
+							result.push('#canbus_uuid: # use this instead of serial for the CAN version');
+							result.push('#[cartographer]');
+							result.push('#x_offset: 0');
+							result.push('#y_offset: 0');
 						}
 						break;
 					default:
