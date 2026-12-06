@@ -760,6 +760,26 @@ describe('server', async () => {
 			expect(out).not.toContain('temperature_mcu');
 		});
 	});
+	describe('Voron 0.2 on other official boards', async () => {
+		const boards: [string, string, string][] = [
+			['btt-skr-mini-e3-20', 'PB13', 'uart_pin: PC11'],
+			['mellow-fly-gemini-v3', 'PC13', 'uart_pin: PB11'],
+			['fysetc-cheetah-v3', 'PC0', 'uart_pin: PB3'],
+		];
+		for (const [board, stepPin, uart] of boards) {
+			test(`${board} produces a valid config with its own pins`, async () => {
+				const { splitRes, annotatedLines, config } = await loadConfig(
+					path.join(__dirname, 'fixtures', `voron-v02-${board}.json`),
+				);
+				expectValidConfig(config, splitRes, annotatedLines);
+				expect(config.controlboard.id).toEqual(board);
+				const out = splitRes.join('\n');
+				expect(out).toContain(`step_pin: ${stepPin}`);
+				expect(out).toContain(uart);
+				expect(out).toMatch(/\[stepper_z\]\s*\nendstop_pin: \^P[A-D]\d+/);
+			});
+		}
+	});
 	describe('printer defaults', async () => {
 		const printers = await getPrinters();
 		describe.each(printers)('can generate a default config for $manufacturer $name', async (printer) => {
