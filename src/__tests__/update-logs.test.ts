@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import { readFile, writeFile, mkdir, rm } from 'fs/promises';
+import { readFile, writeFile, mkdir, rm, readdir } from 'fs/promises';
 import { existsSync } from 'fs';
 import path from 'path';
 import { tmpdir } from 'os';
@@ -38,9 +38,12 @@ describe('Update Logs System', () => {
 			process.env.LOG_FILE = undefined;
 		}
 
-		// Clean up test directory
+		// Keep the directory: a late asynchronous log write (opened after the test finished) would
+		// otherwise fail with ENOENT and Vitest would report an unhandled error. Only the files go.
 		if (existsSync(TEST_LOG_DIR)) {
-			await rm(TEST_LOG_DIR, { recursive: true, force: true });
+			for (const f of await readdir(TEST_LOG_DIR)) {
+				await rm(path.join(TEST_LOG_DIR, f), { recursive: true, force: true });
+			}
 		}
 	});
 
