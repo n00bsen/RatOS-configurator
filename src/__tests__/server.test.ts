@@ -24,7 +24,7 @@ import { z } from 'zod';
 import { serializePrinterConfiguration } from '@/hooks/usePrinterConfiguration';
 import { glob } from 'glob';
 import { serverSchema } from '@/env/schema.mjs';
-import { existsSync } from 'fs';
+import { existsSync, readFileSync } from 'fs';
 import { PrinterAxis } from '@/zods/motion';
 
 const serializedConfigFromDefaults = (printer: PrinterDefinition): SerializedPrinterConfiguration => {
@@ -760,7 +760,7 @@ describe('server', async () => {
 		const out = splitRes.join('\n');
 		test('produces valid config', async () => {
 			expectValidConfig(config, splitRes, annotatedLines);
-			expect(config.controlboard.id).toEqual('btt-skr-13');
+			expect(config.controlboard.id).toEqual('btt-skr-13-voron-legacy');
 			expect(config.size).toEqual({ x: 235, y: 230, z: 240 });
 		});
 		test('drives two synchronized Z steppers with one UART pin per driver', () => {
@@ -769,6 +769,27 @@ describe('server', async () => {
 			expect(out).toContain('uart_pin: P1.17');
 			expect(out).toContain('uart_pin: P1.1');
 			expect(out).toContain('[z_tilt]');
+		});
+		test('follows the official wiring: stepper_z on the E1 driver, stepper_z1 on the Z driver', () => {
+			expect(out.split('[tmc2209 stepper_z]')[1]?.split('[')[0]).toContain('uart_pin: P1.1\n');
+			expect(out.split('[tmc2209 stepper_z1]')[1]?.split('[')[0]).toContain('uart_pin: P1.10');
+		});
+		test('board aliases match the official Voron Legacy SKR 1.3 config', () => {
+			const cfg = readFileSync(path.join(process.env.RATOS_CONFIGURATION_PATH!, 'boards', 'btt-skr-13-voron-legacy', 'config.cfg'), 'utf-8');
+			for (const alias of [
+				'z0_step_pin=P0.1,',
+				'z1_step_pin=P0.22,',
+				'e_heater_pin=P2.5,',
+				'heater_bed_heating_pin=P2.0,',
+				'fan_part_cooling_pin=P2.4,',
+				'fan_toolhead_cooling_pin=P2.7,',
+				'fan_controller_board_pin=P2.3,',
+				'probe_pin=P1.25,',
+				'x_endstop_pin=P1.28,',
+				'y_endstop_pin=P1.26,',
+			]) {
+				expect(cfg).toContain(alias);
+			}
 		});
 		test('the LPC1768 board does not ask for an MCU temperature sensor', () => {
 			expect(config.controlboard.hasMcuTempSensor).toEqual(false);
