@@ -680,6 +680,30 @@ describe('server', async () => {
 			expect(other.splitRes.join('\n')).not.toContain('tx_pin:');
 		});
 	});
+	describe('Voron 0.1 on the BTT SKR Pico', async () => {
+		const { splitRes, annotatedLines, config } = await loadConfig(
+			path.join(__dirname, 'fixtures', 'voron-v01-skr-pico.json'),
+		);
+		const out = splitRes.join('\n');
+		test('produces valid config', async () => {
+			expectValidConfig(config, splitRes, annotatedLines);
+			expect(config.controlboard.id).toEqual('btt-skr-pico-10');
+		});
+		test('all four TMC2209 share one UART (RX gpio9, TX gpio8) with distinct addresses', () => {
+			const addresses = ['stepper_x', 'stepper_y', 'stepper_z', 'extruder'].map((name) => {
+				const section = out.split(`[tmc2209 ${name}]`)[1]?.split(/\n\[/)[0] ?? '';
+				expect(section).toContain('uart_pin: gpio9');
+				return /uart_address: (\d)/.exec(out.slice(out.indexOf('quirks')) + section)?.[1];
+			});
+			expect(out).toContain('[include RatOS/boards/btt-skr-pico-10/quirks.cfg]');
+			expect(addresses.length).toEqual(4);
+		});
+		test('uses the SKR Pico step, heater and fan pins', () => {
+			expect(out).toContain('step_pin: gpio11');
+			expect(out).toContain('heater_pin: gpio23');
+			expect(out).toContain('serial: /dev/RatOS/btt-skr-pico-10');
+		});
+	});
 	describe('printer defaults', async () => {
 		const printers = await getPrinters();
 		describe.each(printers)('can generate a default config for $manufacturer $name', async (printer) => {
