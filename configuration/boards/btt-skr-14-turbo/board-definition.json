@@ -8,7 +8,9 @@
 	"id": "btt-skr-14-turbo",
 	"firmwareBinaryName": "firmware-btt-skr-14-turbo.bin",
 	"driverCount": 5,
-	"driverVoltages": [24],
+	"driverVoltages": [
+		24
+	],
 	"compileScript": "compile.sh",
 	"documentationLink": "https://os.ratrig.com/docs/boards/btt/btt-skr-14-turbo",
 	"stepperSPI": {
@@ -84,5 +86,6 @@
 			"spi_software_miso_pin": "P0.5",
 			"spi_software_sclk_pin": "P0.4"
 		}
-	}
+	},
+	"hasMcuTempSensor": false
 }

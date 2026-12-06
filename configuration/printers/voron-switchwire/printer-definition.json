@@ -1,0 +1,104 @@
+{
+	"$schema": "../printer-definition.schema.json",
+	"name": "Switchwire",
+	"description": "CoreXZ printer from Voron Design (the Switchwire: bed on the Y axis, X and Z coupled)",
+	"manufacturer": "Voron Design",
+	"documentationLink": "https://docs.vorondesign.com/build/startup/#switchwire",
+	"image": "voron-v0.png",
+	"template": "voron-switchwire-printer.template.cfg",
+	"driverCountRequired": 4,
+	"sizes": {
+		"250": {
+			"x": 250,
+			"y": 250,
+			"z": 250
+		}
+	},
+	"speedLimits": {
+		"basic": {
+			"accel": 1000,
+			"velocity": 200,
+			"z_accel": 1000,
+			"z_velocity": 50,
+			"travel_accel": 1000,
+			"travel_velocity": 200
+		},
+		"performance": {
+			"accel": 3000,
+			"velocity": 300,
+			"z_accel": 1000,
+			"z_velocity": 50,
+			"square_corner_velocity": 5,
+			"travel_accel": 3000,
+			"travel_velocity": 300
+		}
+	},
+	"defaults": {
+		"board": "btt-skr-mini-e3-30",
+		"toolheads": [
+			{
+				"axis": "x",
+				"extruder": "clockwork-2",
+				"hotend": "dragonfly",
+				"partFan": "2pin",
+				"hotendFan": "2pin",
+				"xEndstop": "endstop",
+				"yEndstop": "endstop",
+				"probe": "probe"
+			}
+		],
+		"rails": [
+			{
+				"axis": "x",
+				"axisDescription": "The motor that moves the X carriage in the CoreXZ system (together with the Z motor)",
+				"current": 0.5,
+				"driver": "BTT-TMC2209-13",
+				"stepper": "LDO-42STH48-2504AC",
+				"microstepping": 128,
+				"performanceMode": {
+					"current": 0.8,
+					"homingSpeed": 70
+				},
+				"rotationDistance": 40,
+				"homingSpeed": 70
+			},
+			{
+				"axis": "y",
+				"axisDescription": "The motor that moves the bed along Y",
+				"current": 0.5,
+				"driver": "BTT-TMC2209-13",
+				"stepper": "LDO-42STH48-2504AC",
+				"microstepping": 128,
+				"performanceMode": {
+					"current": 0.8,
+					"homingSpeed": 70
+				},
+				"rotationDistance": 40,
+				"homingSpeed": 70
+			},
+			{
+				"axis": "z",
+				"axisDescription": "The second CoreXZ motor; together with the X motor it moves the toolhead up and down",
+				"current": 0.5,
+				"driver": "BTT-TMC2209-13",
+				"stepper": "LDO-42STH48-2504AC",
+				"microstepping": 128,
+				"performanceMode": {
+					"current": 0.8,
+					"homingSpeed": 40
+				},
+				"rotationDistance": 40,
+				"homingSpeed": 40
+			},
+			{
+				"axis": "extruder",
+				"axisDescription": "The extruder motor used for your toolhead",
+				"current": 0.7,
+				"driver": "BTT-TMC2209-13",
+				"stepper": "LDO-36STH20-1004AHG",
+				"microstepping": 128,
+				"rotationDistance": 0
+			}
+		]
+	}
+}

@@ -1,0 +1,51 @@
+{
+	"$schema": "../board-definition.schema.json",
+	"name": "SKR 1.3",
+	"manufacturer": "BIGTREETECH",
+	"id": "btt-skr-13",
+	"firmwareBinaryName": "firmware-btt-skr-13.bin",
+	"driverCount": 5,
+	"driverVoltages": [
+		24
+	],
+	"compileScript": "compile.sh",
+	"documentationLink": "https://github.com/bigtreetech/BIGTREETECH-SKR-V1.3",
+	"motorSlots": {
+		"X": {
+			"title": "X",
+			"enable_pin": "P2.1",
+			"step_pin": "P2.2",
+			"dir_pin": "P2.6",
+			"uart_pin": "P1.17"
+		},
+		"Y": {
+			"title": "Y",
+			"enable_pin": "P2.8",
+			"step_pin": "P0.19",
+			"dir_pin": "P0.20",
+			"uart_pin": "P1.15"
+		},
+		"Z": {
+			"title": "Z",
+			"enable_pin": "P0.21",
+			"step_pin": "P0.22",
+			"dir_pin": "P2.11",
+			"uart_pin": "P1.10"
+		},
+		"E0": {
+			"title": "E0",
+			"enable_pin": "P2.12",
+			"step_pin": "P2.13",
+			"dir_pin": "P0.11",
+			"uart_pin": "P1.8"
+		},
+		"E1": {
+			"title": "E1",
+			"enable_pin": "P0.10",
+			"step_pin": "P0.1",
+			"dir_pin": "P0.0",
+			"uart_pin": "P1.1"
+		}
+	},
+	"hasMcuTempSensor": false
+}
