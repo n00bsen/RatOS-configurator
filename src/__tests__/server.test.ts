@@ -704,6 +704,24 @@ describe('server', async () => {
 			expect(out).toContain('serial: /dev/RatOS/btt-skr-pico-10');
 		});
 	});
+	describe('Voron 0.2 (SKR Pico, sensorless X/Y, Z endstop at the far end)', async () => {
+		const { splitRes, annotatedLines, config } = await loadConfig(path.join(__dirname, 'fixtures', 'voron-v02.json'));
+		const out = splitRes.join('\n');
+		test('produces valid config', async () => {
+			expectValidConfig(config, splitRes, annotatedLines);
+			expect(config.controlboard.id).toEqual('btt-skr-pico-10');
+			expect(config.size.z).toEqual(120);
+		});
+		test('homes X and Y sensorless and Z on a pulled-up endstop at position_max', () => {
+			expect(out).toContain('[include sensorless-homing-x.cfg]');
+			expect(out).toContain('[include sensorless-homing-y.cfg]');
+			expect(out).toMatch(/\[stepper_z\]\s*\nendstop_pin: \^gpio25\s*\nposition_endstop: 120\s*\nhoming_positive_dir: true/);
+		});
+		test('other printers keep the Z endstop at the bed (position_endstop -0.1)', async () => {
+			const other = await loadConfig(path.join(__dirname, 'fixtures', 'voron-v01-skr-pico.json'));
+			expect(other.splitRes.join('\n')).toContain('position_endstop: -0.1');
+		});
+	});
 	describe('printer defaults', async () => {
 		const printers = await getPrinters();
 		describe.each(printers)('can generate a default config for $manufacturer $name', async (printer) => {

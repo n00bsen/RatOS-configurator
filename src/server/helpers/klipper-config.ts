@@ -972,7 +972,7 @@ export const constructKlipperConfigHelpers = async (
 			}
 			return result.join('\n');
 		},
-		renderEndstopSection(pretunedSensorlessConfig?: string) {
+		renderEndstopSection(pretunedSensorlessConfig?: string, options?: { zEndstop?: 'min' | 'max' }) {
 			const result: string[] = [];
 			const toolheads = utils.getToolheads();
 			let yPin: 'sensorless' | string = 'sensorless';
@@ -1038,16 +1038,22 @@ export const constructKlipperConfigHelpers = async (
 				result.push(''); // Add a newline for readability.
 				result.push(`# Physical Z endstop configuration`);
 				result.push(`[stepper_z]`);
+				// Voron 0 style printers have the Z endstop at the far end of the travel (bed lowered), with a pull-up
+				const zAtMax = options?.zEndstop === 'max';
+				const zPin = (pin: string) => (zAtMax && !/^[\^!]/.test(pin) ? `^${pin}` : pin);
 				try {
-					result.push(`endstop_pin: ${utils.getRailPinValue(PrinterAxis.z, '_endstop_pin')}`);
+					result.push(`endstop_pin: ${zPin(utils.getRailPinValue(PrinterAxis.z, '_endstop_pin'))}`);
 				} catch (e) {
 					try {
-						result.push(`endstop_pin: ${utils.getRailPinValue(PrinterAxis.z, '_diag_pin')}`);
+						result.push(`endstop_pin: ${zPin(utils.getRailPinValue(PrinterAxis.z, '_diag_pin'))}`);
 					} catch (e) {
 						result.push(`# endstop_pin: <pin> # Override this with the correct pin in printer.cfg`);
 					}
 				}
-				result.push(`position_endstop: -0.1`);
+				result.push(`position_endstop: ${zAtMax ? config.size.z : -0.1}`);
+				if (zAtMax) {
+					result.push(`homing_positive_dir: true`);
+				}
 				result.push(`second_homing_speed: 3.0`);
 				result.push(`homing_retract_dist: 3.0`);
 			}
