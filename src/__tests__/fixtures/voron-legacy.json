@@ -1,0 +1,92 @@
+{
+	"printer": "voron-legacy",
+	"controlboard": "btt-skr-13",
+	"toolheads": [
+		{
+			"hotend": "v6",
+			"thermistor": "ATC Semitec 104GT-2",
+			"extruder": "voron-m4",
+			"xEndstop": "endstop",
+			"yEndstop": "endstop",
+			"hotendFan": "2pin",
+			"partFan": "2pin",
+			"nozzle": {
+				"type": "Regular",
+				"diameter": 0.4
+			},
+			"probe": "probe",
+			"axis": "x"
+		}
+	],
+	"size": {
+		"x": 235,
+		"y": 230,
+		"z": 240
+	},
+	"controllerFan": "none",
+	"performanceMode": false,
+	"stealthchop": false,
+	"standstillStealth": false,
+	"rails": [
+		{
+			"axis": "x",
+			"axisDescription": "The A motor in the CoreXY system",
+			"driver": "BTT-TMC2209-13",
+			"voltage": 24,
+			"stepper": "LDO-42STH48-2504AC",
+			"invertStepperDirection": false,
+			"current": 0.7,
+			"rotationDistance": 40,
+			"homingSpeed": 50,
+			"microstepping": 128
+		},
+		{
+			"axis": "y",
+			"axisDescription": "The B motor in the CoreXY system",
+			"driver": "BTT-TMC2209-13",
+			"voltage": 24,
+			"stepper": "LDO-42STH48-2504AC",
+			"invertStepperDirection": false,
+			"current": 0.7,
+			"rotationDistance": 40,
+			"homingSpeed": 50,
+			"microstepping": 128
+		},
+		{
+			"axis": "z",
+			"axisDescription": "The Z motor on the left side of the bed",
+			"driver": "BTT-TMC2209-13",
+			"voltage": 24,
+			"stepper": "LDO-42STH40-1684AC",
+			"invertStepperDirection": false,
+			"current": 0.4,
+			"rotationDistance": 8,
+			"homingSpeed": 15,
+			"microstepping": 128
+		},
+		{
+			"axis": "z1",
+			"axisDescription": "The Z motor on the right side of the bed",
+			"driver": "BTT-TMC2209-13",
+			"voltage": 24,
+			"stepper": "LDO-42STH40-1684AC",
+			"invertStepperDirection": false,
+			"current": 0.4,
+			"rotationDistance": 8,
+			"homingSpeed": 10,
+			"microstepping": 128
+		},
+		{
+			"axis": "extruder",
+			"axisDescription": "The extruder motor used for your toolhead",
+			"driver": "BTT-TMC2209-13",
+			"voltage": 24,
+			"stepper": "LDO-36STH20-1004AHG",
+			"invertStepperDirection": false,
+			"current": 0.5,
+			"rotationDistance": 0,
+			"homingSpeed": 10,
+			"microstepping": 128
+		}
+	]
+}

@@ -740,6 +740,26 @@ describe('server', async () => {
 			expect(printerCfg.toString()).toContain('kinematics: corexz');
 		});
 	});
+	describe('Voron Legacy (SKR 1.3, two Z motors)', async () => {
+		const { splitRes, annotatedLines, config } = await loadConfig(path.join(__dirname, 'fixtures', 'voron-legacy.json'));
+		const out = splitRes.join('\n');
+		test('produces valid config', async () => {
+			expectValidConfig(config, splitRes, annotatedLines);
+			expect(config.controlboard.id).toEqual('btt-skr-13');
+			expect(config.size).toEqual({ x: 235, y: 230, z: 240 });
+		});
+		test('drives two synchronized Z steppers with one UART pin per driver', () => {
+			expect(out).toContain('[stepper_z1]');
+			expect(out).toContain('[tmc2209 stepper_z1]');
+			expect(out).toContain('uart_pin: P1.17');
+			expect(out).toContain('uart_pin: P1.1');
+			expect(out).toContain('[z_tilt]');
+		});
+		test('the LPC1768 board does not ask for an MCU temperature sensor', () => {
+			expect(config.controlboard.hasMcuTempSensor).toEqual(false);
+			expect(out).not.toContain('temperature_mcu');
+		});
+	});
 	describe('printer defaults', async () => {
 		const printers = await getPrinters();
 		describe.each(printers)('can generate a default config for $manufacturer $name', async (printer) => {
