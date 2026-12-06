@@ -1,0 +1,80 @@
+{
+	"printer": "voron-switchwire",
+	"controlboard": "btt-skr-mini-e3-30",
+	"toolheads": [
+		{
+			"hotend": "dragonfly",
+			"thermistor": "Generic 3950",
+			"extruder": "clockwork-2",
+			"xEndstop": "endstop",
+			"yEndstop": "endstop",
+			"hotendFan": "2pin",
+			"partFan": "2pin",
+			"nozzle": {
+				"type": "Regular",
+				"diameter": 0.4
+			},
+			"probe": "probe",
+			"axis": "x"
+		}
+	],
+	"size": {
+		"x": 250,
+		"y": 250,
+		"z": 250
+	},
+	"controllerFan": "2pin",
+	"performanceMode": false,
+	"stealthchop": false,
+	"standstillStealth": false,
+	"rails": [
+		{
+			"axis": "x",
+			"axisDescription": "The motor that moves the X carriage in the CoreXZ system (together with the Z motor)",
+			"driver": "BTT-TMC2209-13",
+			"voltage": 24,
+			"stepper": "LDO-42STH48-2504AC",
+			"invertStepperDirection": false,
+			"current": 0.5,
+			"rotationDistance": 40,
+			"homingSpeed": 70,
+			"microstepping": 128
+		},
+		{
+			"axis": "y",
+			"axisDescription": "The motor that moves the bed along Y",
+			"driver": "BTT-TMC2209-13",
+			"voltage": 24,
+			"stepper": "LDO-42STH48-2504AC",
+			"invertStepperDirection": false,
+			"current": 0.5,
+			"rotationDistance": 40,
+			"homingSpeed": 70,
+			"microstepping": 128
+		},
+		{
+			"axis": "z",
+			"axisDescription": "The second CoreXZ motor; together with the X motor it moves the toolhead up and down",
+			"driver": "BTT-TMC2209-13",
+			"voltage": 24,
+			"stepper": "LDO-42STH48-2504AC",
+			"invertStepperDirection": false,
+			"current": 0.5,
+			"rotationDistance": 40,
+			"homingSpeed": 40,
+			"microstepping": 128
+		},
+		{
+			"axis": "extruder",
+			"axisDescription": "The extruder motor used for your toolhead",
+			"driver": "BTT-TMC2209-13",
+			"voltage": 24,
+			"stepper": "LDO-36STH20-1004AHG",
+			"invertStepperDirection": false,
+			"current": 0.7,
+			"rotationDistance": 0,
+			"homingSpeed": 10,
+			"microstepping": 128
+		}
+	]
+}

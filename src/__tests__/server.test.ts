@@ -722,6 +722,24 @@ describe('server', async () => {
 			expect(other.splitRes.join('\n')).toContain('position_endstop: -0.1');
 		});
 	});
+	describe('Voron Switchwire (CoreXZ)', async () => {
+		const { splitRes, annotatedLines, config } = await loadConfig(path.join(__dirname, 'fixtures', 'voron-switchwire.json'));
+		const out = splitRes.join('\n');
+		test('produces valid config', async () => {
+			expectValidConfig(config, splitRes, annotatedLines);
+			expect(config.controlboard.id).toEqual('btt-skr-mini-e3-30');
+			expect(config.size).toEqual({ x: 250, y: 250, z: 250 });
+		});
+		test('uses the CoreXZ kinematics and homes Z with the probe', async () => {
+			expect(out).toContain('[include RatOS/printers/voron-switchwire/voron-switchwire.cfg]');
+			expect(out).toContain('endstop_pin: probe:z_virtual_endstop');
+			expect(out).not.toContain('screws_tilt_adjust');
+			const printerCfg = await readFile(
+				path.join(process.env.RATOS_CONFIGURATION_PATH ?? '', 'printers', 'voron-switchwire', 'voron-switchwire.cfg'),
+			);
+			expect(printerCfg.toString()).toContain('kinematics: corexz');
+		});
+	});
 	describe('printer defaults', async () => {
 		const printers = await getPrinters();
 		describe.each(printers)('can generate a default config for $manufacturer $name', async (printer) => {
