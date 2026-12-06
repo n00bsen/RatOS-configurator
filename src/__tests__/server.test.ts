@@ -760,6 +760,17 @@ describe('server', async () => {
 			expect(out).not.toContain('temperature_mcu');
 		});
 	});
+	describe('Voron Tap on a V2.4', async () => {
+		test('includes the Tap probe without offsets and uses the probe pin', async () => {
+			const { splitRes, annotatedLines, config } = await loadConfig(
+				path.join(__dirname, 'fixtures', 'voron-v24-voron-tap.json'),
+			);
+			expectValidConfig(config, splitRes, annotatedLines);
+			const out = splitRes.join('\n');
+			expect(out).toContain('[include RatOS/z-probe/voron-tap.cfg]');
+			expect(out).toMatch(/\[probe\]\s*\npin: \^toolboard_t0:PB8/);
+		});
+	});
 	describe('Voron 0.2 on other official boards', async () => {
 		const boards: [string, string, string][] = [
 			['btt-skr-mini-e3-20', 'PB13', 'uart_pin: PC11'],
