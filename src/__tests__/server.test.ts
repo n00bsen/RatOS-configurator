@@ -680,6 +680,21 @@ describe('server', async () => {
 			expect(other.splitRes.join('\n')).not.toContain('tx_pin:');
 		});
 	});
+	describe('Trident with the LDO Nitehawk SB toolboard', async () => {
+		const { splitRes, annotatedLines, config } = await loadConfig(
+			path.join(__dirname, 'fixtures', 'voron-trident-ldo-nitehawk-sb-300.json'),
+		);
+		const out = splitRes.join('\n');
+		test('produces valid config with the SB pins', () => {
+			expectValidConfig(config, splitRes, annotatedLines);
+			expect(config.toolheads[0].toolboard?.id).toEqual('ldo-nitehawk-sb');
+			expect(out).toContain('serial: /dev/RatOS/ldo-nitehawk-sb-t0');
+			expect(out).toContain('cs_pin: toolboard_t0:gpio21');
+			const section = out.split('[tmc2209 extruder]')[1] ?? '';
+			expect(section).toContain('uart_pin: toolboard_t0:gpio0');
+			expect(section).toContain('tx_pin: toolboard_t0:gpio1');
+		});
+	});
 	describe('Voron 0.1 on the BTT SKR Pico', async () => {
 		const { splitRes, annotatedLines, config } = await loadConfig(
 			path.join(__dirname, 'fixtures', 'voron-v01-skr-pico.json'),
