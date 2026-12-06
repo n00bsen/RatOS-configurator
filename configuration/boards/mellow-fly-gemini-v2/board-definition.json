@@ -1,0 +1,58 @@
+{
+	"$schema": "../board-definition.schema.json",
+	"name": "Fly Gemini V2",
+	"manufacturer": "Mellow",
+	"id": "mellow-fly-gemini-v2",
+	"firmwareBinaryName": "firmware-mellow-fly-gemini-v2.bin",
+	"compileScript": "compile.sh",
+	"flashScript": "flash.sh",
+	"driverCount": 4,
+	"driverVoltages": [
+		24
+	],
+	"disableAutoFlash": true,
+	"integratedDrivers": {
+		"x": "BTT-TMC2209-13",
+		"y": "BTT-TMC2209-13",
+		"z": "BTT-TMC2209-13",
+		"extruder": "BTT-TMC2209-13"
+	},
+	"motorSlots": {
+		"X": {
+			"title": "X",
+			"enable_pin": "PB2",
+			"step_pin": "PC13",
+			"dir_pin": "PC1",
+			"uart_pin": "PB11",
+			"diag_pin": "PA3",
+			"endstop_pin": "PA3"
+		},
+		"Y": {
+			"title": "Y",
+			"enable_pin": "PD2",
+			"step_pin": "PC14",
+			"dir_pin": "PC4",
+			"uart_pin": "PB9",
+			"diag_pin": "PB1",
+			"endstop_pin": "PB1"
+		},
+		"Z": {
+			"title": "Z",
+			"enable_pin": "PC12",
+			"step_pin": "PC15",
+			"dir_pin": "PC5",
+			"uart_pin": "PB8",
+			"diag_pin": "PB10",
+			"endstop_pin": "PB10"
+		},
+		"E0": {
+			"title": "E0",
+			"enable_pin": "PC11",
+			"step_pin": "PC3",
+			"dir_pin": "PC8",
+			"uart_pin": "PB7"
+		}
+	},
+	"documentationLink": "https://mellow-3d.github.io/fly-gemini_v2_klipper_mcu_config.html",
+	"flashInstructions": "The board is flashed from an SD card: copy the firmware to the card as firmware.bin and restart the board with the card inserted."
+}
