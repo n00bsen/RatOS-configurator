@@ -1,7 +1,7 @@
 {
 	"$schema": "../printer-definition.schema.json",
 	"name": "Legacy",
-	"description": "CoreXY printer from Voron Design (Voron Legacy, SKR 1.3, two synchronized Z motors with Z tilt)",
+	"description": "CoreXY printer from Voron Design (Voron Legacy, SKR 1.3 wired like the official config, two synchronized Z motors with Z tilt)",
 	"manufacturer": "Voron Design",
 	"documentationLink": "https://github.com/VoronDesign/Voron-Legacy",
 	"image": "voron-v0.png",
@@ -34,7 +34,7 @@
 		}
 	},
 	"defaults": {
-		"board": "btt-skr-13",
+		"board": "btt-skr-13-voron-legacy",
 		"toolheads": [
 			{
 				"axis": "x",
@@ -78,7 +78,7 @@
 			},
 			{
 				"axis": "z",
-				"axisDescription": "The Z motor on the left side of the bed",
+				"axisDescription": "The Z motor on the right side of the bed (stepper_z, plugged into the E1 driver of the SKR 1.3)",
 				"current": 0.4,
 				"driver": "BTT-TMC2209-13",
 				"stepper": "LDO-42STH40-1684AC",
@@ -92,7 +92,7 @@
 			},
 			{
 				"axis": "z1",
-				"axisDescription": "The Z motor on the right side of the bed",
+				"axisDescription": "The Z motor on the left side of the bed (stepper_z1, plugged into the Z driver of the SKR 1.3)",
 				"current": 0.4,
 				"driver": "BTT-TMC2209-13",
 				"stepper": "LDO-42STH40-1684AC",
