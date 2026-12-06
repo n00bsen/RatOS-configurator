@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 verified=1
 
 while IFS= read -r -d '' file; do
@@ -6,7 +6,7 @@ while IFS= read -r -d '' file; do
         echo "$file is not executable"
         verified=0
     fi
-done < <(find . -iname "*.sh" -print0)
+done < <(find .. -iname "*.sh" -print0)
 
 if [ $verified -eq 0 ]; then
     echo "Some scripts are not executable. Please fix this."

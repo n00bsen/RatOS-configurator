@@ -1,9 +1,7 @@
-#!/bin/bash
-# This script install additional dependencies
-# for the v-core 3 klipper setup.
+#!/usr/bin/env bash
 
-SCRIPT_DIR=$( cd -- "$( dirname -- "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )
-# shellcheck source=./scripts/ratos-common.sh
+SCRIPT_DIR=$( cd -- "$( dirname -- "$(realpath -- "${BASH_SOURCE[0]}")" )" &> /dev/null && pwd )
+# shellcheck source=./configuration/scripts/ratos-common.sh
 source "$SCRIPT_DIR"/ratos-common.sh
 
 verify_ready()

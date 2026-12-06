@@ -6,14 +6,14 @@
 	"name": "Nitehawk 36",
 	"manufacturer": "LDO",
 	"id": "ldo-nitehawk-36",
-	"firmwareBinaryName": "firmware-ldo-nitehawk-36.bin",
+	"firmwareBinaryName": "firmware-ldo-nitehawk-36.uf2",
 	"boardImageFileName": "board.webp",
 	"compileScript": "compile.sh",
 	"flashScript": "flash.sh",
 	"documentationLink": "https://os.ratrig.com/docs/boards/ldo/nitehawk-36",
 	"driverCount": 1,
 	"integratedDrivers": {
-	"extruder": "LDO-NITEHAWK-TMC2209"
+		"extruder": "LDO-NITEHAWK-TMC2209"
 	},
 	"dfu": {
 		"flashDevice": "1d50:614e",

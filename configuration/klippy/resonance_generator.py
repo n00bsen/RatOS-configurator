@@ -85,14 +85,8 @@ class ResonanceGenerator:
         self.printer = config.get_printer()
         self.oscillator = VibrationGenerator(config)
         tester_config = config.getsection('resonance_tester')
-        if hasattr(resonance_tester, 'VibrationPulseTest'):
-            # Older Klipper: one object generates and runs the test
-            self.generator = resonance_tester.VibrationPulseTest(tester_config)
-            self.executor = None
-        else:
-            # Klipper >= 2025 and Kalico: test sequence generator and executor are split
-            self.generator = resonance_tester.VibrationPulseTestGenerator(tester_config)
-            self.executor = resonance_tester.ResonanceTestExecutor(tester_config)
+        self.generator = resonance_tester.SweepingVibrationsTestGenerator(tester_config)
+        self.executor = resonance_tester.ResonanceTestExecutor(tester_config)
 
         self.gcode = self.printer.lookup_object('gcode')
         self.gcode.register_command("OSCILLATE",
@@ -134,14 +128,15 @@ class ResonanceGenerator:
                 gcmd.respond_info("Testing axis %s" % axis.get_name())
 
             # Generate moves
-            if self.executor is None:
-                self.generator.run_test(axis, gcmd)
-            else:
-                self.executor.run_test(self.generator.gen_test(), axis, gcmd)
+            test_seq = self.generator.gen_test()
+            self.executor.run_test(test_seq, axis, gcmd)
+
+		# Sync the toolhead position to the printer position by using the _SYNC_GCODE_POSITION command in ratos.py.
+        self.gcode.run_script_from_command("_SYNC_GCODE_POSITION")
 
     def _prepare_generator(self, gcmd):
         prepare = self.generator.prepare_test
-        # Klipper's generator takes the 'is_z' flag, Kalico's and the old class do not
+        # Klipper's generator takes the 'is_z' flag, Kalico's does not
         if 'is_z' in inspect.signature(prepare).parameters:
             prepare(gcmd, False)
         else:
