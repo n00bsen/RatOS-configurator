@@ -122,7 +122,7 @@ class NamedOffsetManager:
 		self.gcode_move = self.printer.lookup_object('gcode_move')
 		self.next_transform = self.gcode_move.set_move_transform(self, force=True)
 
-	def _handle_motor_off(self, print_time):
+	def _handle_motor_off(self, print_time=None):  # newer Klipper/Kalico send the event without print_time
 		self.reset_on_event('motor_off')
 
 	def _override_command(self, cmd_name, new_cmd, *, when_not_ready:bool=False):
