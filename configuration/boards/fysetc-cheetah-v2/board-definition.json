@@ -59,5 +59,6 @@
 	},
 	"documentationLink": "https://github.com/FYSETC/FYSETC-Cheetah-v2",
 	"flashInstructions": "The board is flashed from an SD card: copy the firmware to the card as firmware.bin and restart the board with the card inserted.",
-	"hasQuirksFiles": true
+	"hasQuirksFiles": true,
+	"boardImageFileName": "board.webp"
 }

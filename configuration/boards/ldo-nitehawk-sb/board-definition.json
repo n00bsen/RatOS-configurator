@@ -32,5 +32,6 @@
 			"mosi": "gpio20",
 			"miso": "gpio19"
 		}
-	}
+	},
+	"boardImageFileName": "board.webp"
 }

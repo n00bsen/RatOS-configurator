@@ -54,5 +54,6 @@
 		}
 	},
 	"documentationLink": "https://github.com/FYSETC/Cheetah_V3.0",
-	"hasQuirksFiles": true
+	"hasQuirksFiles": true,
+	"boardImageFileName": "board.webp"
 }

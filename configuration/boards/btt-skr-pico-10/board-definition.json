@@ -70,5 +70,6 @@
 			"diag_pin": "gpio16",
 			"endstop_pin": "gpio16"
 		}
-	}
+	},
+	"boardImageFileName": "board.webp"
 }
