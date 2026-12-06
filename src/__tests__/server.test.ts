@@ -791,6 +791,8 @@ describe('server', async () => {
 			['btt-skr-mini-e3-20', 'PB13', 'uart_pin: PC11'],
 			['mellow-fly-gemini-v3', 'PC13', 'uart_pin: PB11'],
 			['fysetc-cheetah-v3', 'PC0', 'uart_pin: PB3'],
+			['mellow-fly-gemini-v2', 'PC13', 'uart_pin: PB11'],
+			['fysetc-cheetah-v2', 'PC0', 'boards/fysetc-cheetah-v2/quirks.cfg'],
 		];
 		for (const [board, stepPin, uart] of boards) {
 			test(`${board} produces a valid config with its own pins`, async () => {
